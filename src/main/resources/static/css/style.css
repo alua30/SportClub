@@ -132,6 +132,10 @@ article.card:hover {
     border-color: var(--accent);
 }
 
+.section-title.second {
+    margin-top: 32px;
+}
+
 .stat strong {
     display: block;
     margin-bottom: 4px;
@@ -170,6 +174,11 @@ article.card:hover {
     background: var(--primary);
 }
 
+.button.small {
+    padding: 7px 12px;
+    font-size: 14px;
+}
+
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -188,9 +197,15 @@ article.card:hover {
     color: #263445;
 }
 
-.badge.yoga {
+.badge.yoga,
+.badge.active {
     background: #DDF0E4;
     color: #24573A;
+}
+
+.badge.inactive {
+    background: #FBE3E3;
+    color: #8A2424;
 }
 
 /* Кестелер */
