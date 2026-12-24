@@ -2,6 +2,8 @@ package com.sportclub.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,6 +29,9 @@ public class Training {
     private String trainerName;
     private int maxParticipants;
     private String difficultyLevel;
+
+    @Enumerated(EnumType.STRING)
+    private TrainingType trainingType;
 
     public Long getId() {
         return id;
@@ -88,7 +93,6 @@ public class Training {
         this.maxParticipants = maxParticipants;
     }
 
-    
     public String getDifficultyLevel() {
         return difficultyLevel;
     }
@@ -96,5 +100,12 @@ public class Training {
     public void setDifficultyLevel(String difficultyLevel) {
         this.difficultyLevel = difficultyLevel;
     }
-}
 
+    public TrainingType getTrainingType() {
+        return trainingType;
+    }
+
+    public void setTrainingType(TrainingType trainingType) {
+        this.trainingType = trainingType;
+    }
+}
