@@ -25,11 +25,12 @@ public class TrainingService {
         this.registrationRepository = registrationRepository;
     }
 
-    public boolean canJoin(Training training, Participant participant) {
+       public boolean canJoin(Training training, Participant participant) {
         return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId())
-                && hasFreeSpots(training);
+                && hasFreeSpots(training)
+                && participant.isMembershipActive();
     }
-
+    
     public Registration joinTraining(Long trainingId, Long participantId) {
         Training training = trainingRepository.findById(trainingId)
                 .orElseThrow(() -> new IllegalArgumentException("Тренировка не найдена"));
