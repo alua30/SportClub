@@ -15,7 +15,7 @@ public class Training {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String durationMin;
+    private int durationMin;
 
     private String name;
     private String description;
@@ -31,11 +31,11 @@ public class Training {
         return id;
     }
 
-    public String getDurationMin() {
+    public int getDurationMin() {
         return durationMin;
     }
 
-    public void setDurationMin(String durationMin) {
+    public void setDurationMin(int durationMin) {
         this.durationMin = durationMin;
     }
 
