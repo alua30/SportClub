@@ -43,9 +43,9 @@ public class TrainingService {
 
     public Registration joinTraining(Long trainingId, Long participantId) {
         Training training = trainingRepository.findById(trainingId)
-                .orElseThrow(() -> new IllegalArgumentException("Тренировка не найдена"));
+                .orElseThrow(() -> new IllegalArgumentException("Жаттығу табылмады"));
         Participant participant = participantRepository.findById(participantId)
-                .orElseThrow(() -> new IllegalArgumentException("Участник не найден"));
+                .orElseThrow(() -> new IllegalArgumentException("Қатысушы табылмады"));
 
         if (!canJoin(training, participant)) {
             throw new IllegalStateException(getJoinError(training, participant));
@@ -60,7 +60,7 @@ public class TrainingService {
     public Registration markAttendance(Long trainingId, Long participantId) {
         Registration registration = registrationRepository
                 .findByTrainingIdAndParticipantId(trainingId, participantId)
-                .orElseThrow(() -> new IllegalArgumentException("Участник не записан на эту тренировку"));
+                .orElseThrow(() -> new IllegalArgumentException("Қатысушы бұл жаттығуға жазылмаған"));
 
         registration.setAttended(true);
         return registrationRepository.save(registration);
@@ -72,11 +72,11 @@ public class TrainingService {
 
     private String getJoinError(Training training, Participant participant) {
         if (!participant.isMembershipActive()) {
-            return "Членство участника неактивно";
+            return "Қатысушының мүшелігі белсенді емес";
         }
         if (!hasFreeSpots(training)) {
-            return "Свободных мест нет";
+            return "Бос орын жоқ";
         }
-        return "Участник уже записан на эту тренировку";
+        return "Қатысушы бұл жаттығуға жазылып қойған";
     }
 }
