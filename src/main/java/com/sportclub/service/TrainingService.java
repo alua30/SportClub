@@ -25,8 +25,9 @@ public class TrainingService {
         this.registrationRepository = registrationRepository;
     }
 
-    public boolean canJoin(Training training, Participant participant) {
-        return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId());
+       public boolean canJoin(Training training, Participant participant) {
+        return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId())
+                && participant.isMembershipActive();
     }
 
     
