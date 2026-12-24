@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Клуб сызбасы')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('layout')}"></aside>
+<main class="content">
+    <h1>Клуб сызбасы</h1>
+    <p class="subtitle">Үш аймақ: кардио, күш жаттығулары және йога.</p>
+    <div class="card">
+        <img class="layout-image" th:src="@{/images/gym-layout.svg}"
+             alt="Клуб сызбасы: кардио, күш және йога аймақтары">
+    </div>
+</main>
+</body>
+</html>
