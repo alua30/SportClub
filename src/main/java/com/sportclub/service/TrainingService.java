@@ -28,4 +28,31 @@ public class TrainingService {
     public boolean canJoin(Training training, Participant participant) {
         return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId());
     }
+
+    
+    public Registration joinTraining(Long trainingId, Long participantId) {
+        Training training = trainingRepository.findById(trainingId)
+                .orElseThrow(() -> new IllegalArgumentException("Тренировка не найдена"));
+        Participant participant = participantRepository.findById(participantId)
+                .orElseThrow(() -> new IllegalArgumentException("Участник не найден"));
+
+        if (!canJoin(training, participant)) {
+            throw new IllegalStateException("Участник уже записан на эту тренировку");
+        }
+
+        Registration registration = new Registration();
+        registration.setTraining(training);
+        registration.setParticipant(participant);
+        return registrationRepository.save(registration);
+    }
+
+    
+    public Registration markAttendance(Long trainingId, Long participantId) {
+        Registration registration = registrationRepository
+                .findByTrainingIdAndParticipantId(trainingId, participantId)
+                .orElseThrow(() -> new IllegalArgumentException("Участник не записан на эту тренировку"));
+
+        registration.setAttended(true);
+        return registrationRepository.save(registration);
+    }
 }
