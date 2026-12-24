@@ -26,6 +26,7 @@ public class Training {
     private LocalTime startTime;
     private String trainerName;
     private int maxParticipants;
+    private String difficultyLevel;
 
     public Long getId() {
         return id;
@@ -86,4 +87,14 @@ public class Training {
     public void setMaxParticipants(int maxParticipants) {
         this.maxParticipants = maxParticipants;
     }
+
+    
+    public String getDifficultyLevel() {
+        return difficultyLevel;
+    }
+
+    public void setDifficultyLevel(String difficultyLevel) {
+        this.difficultyLevel = difficultyLevel;
+    }
 }
+
