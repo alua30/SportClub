@@ -9,4 +9,6 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     boolean existsByTrainingIdAndParticipantId(Long trainingId, Long participantId);
 
     Optional<Registration> findByTrainingIdAndParticipantId(Long trainingId, Long participantId);
+
+    long countByTrainingId(Long trainingId);
 }
