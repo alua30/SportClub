@@ -9,5 +9,9 @@
   <text x="430" y="75" font-size="22" font-weight="bold" fill="#183B66">Силовая зона</text>
   <text x="430" y="105" font-size="16" fill="#263445">Штанги, гантели, тренажёры</text>
 
+  <rect x="35" y="240" width="730" height="165" rx="6" fill="#DDF0E4" stroke="#5B9E77"/>
+  <text x="55" y="280" font-size="22" font-weight="bold" fill="#183B66">Зона йоги</text>
+  <text x="55" y="310" font-size="16" fill="#263445">Коврики, зеркала, место для растяжки</text>
+
   <text x="400" y="435" font-size="16" text-anchor="middle" fill="#748195">Вход</text>
 </svg>
