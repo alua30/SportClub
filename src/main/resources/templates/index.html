@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Басты бет')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('home')}"></aside>
+<main class="content">
+    <h1>SportClub клубына қош келдіңіз</h1>
+    <p class="subtitle">Мұнда кестені көріп, жаттығуға жазылуға болады.</p>
+
+    <section class="stats">
+        <div class="card stat">
+            <strong th:text="${todayCount}">0</strong>
+            <span>Бүгінгі жаттығулар</span>
+        </div>
+        <div class="card stat">
+            <strong th:text="${participantCount}">0</strong>
+            <span>Клуб қатысушылары</span>
+        </div>
+        <div class="card stat">
+            <strong th:text="${registrationCount}">0</strong>
+            <span>Жаттығуға жазылғандар</span>
+        </div>
+    </section>
+
+    <div class="section-title">
+        <h2>Жақын жаттығулар</h2>
+        <a class="button" th:href="@{/schedule}">Кестені ашу</a>
+    </div>
+
+    <p class="card" th:if="${#lists.isEmpty(trainings)}">Жақын арада жаттығу жоқ.</p>
+
+    <section class="cards">
+        <article class="card" th:each="training : ${trainings}">
+            <span class="badge" th:classappend="${training.trainingType.name().toLowerCase()}"
+                  th:text="${training.trainingType.title}">Түрі</span>
+            <h3 th:text="${training.name}">Атауы</h3>
+            <p class="muted">
+                <span th:text="${#temporals.format(training.date, 'dd.MM.yyyy')}">01.01.2027</span>,
+                <span th:text="${training.startTime}">10:00</span>
+            </p>
+            <p>Бос орын: <b th:text="${freeSpots.get(training.id)}">0</b></p>
+        </article>
+    </section>
+</main>
+</body>
+</html>

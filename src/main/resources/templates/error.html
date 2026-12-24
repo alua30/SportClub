@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Қате')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('')}"></aside>
+<main class="content">
+    <h1>Бет ашылмады</h1>
+    <p class="subtitle">Қате коды: <span th:text="${status}">404</span></p>
+    <a class="button" th:href="@{/}">Басты бетке</a>
+</main>
+</body>
+</html>
