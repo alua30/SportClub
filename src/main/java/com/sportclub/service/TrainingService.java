@@ -3,9 +3,11 @@ package com.sportclub.service;
 import com.sportclub.model.Participant;
 import com.sportclub.model.Registration;
 import com.sportclub.model.Training;
+import com.sportclub.model.TrainingType;
 import com.sportclub.repository.ParticipantRepository;
 import com.sportclub.repository.RegistrationRepository;
 import com.sportclub.repository.TrainingRepository;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +25,14 @@ public class TrainingService {
         this.trainingRepository = trainingRepository;
         this.participantRepository = participantRepository;
         this.registrationRepository = registrationRepository;
+    }
+
+    public List<Training> findTrainings(TrainingType type, String difficultyLevel) {
+        return trainingRepository.findAllByOrderByDateAscStartTimeAsc().stream()
+                .filter(training -> type == null || training.getTrainingType() == type)
+                .filter(training -> difficultyLevel == null || difficultyLevel.isBlank()
+                        || difficultyLevel.equals(training.getDifficultyLevel()))
+                .toList();
     }
 
     public boolean canJoin(Training training, Participant participant) {
