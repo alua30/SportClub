@@ -26,10 +26,10 @@ public class TrainingService {
     }
 
     public boolean canJoin(Training training, Participant participant) {
-        return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId());
+        return !registrationRepository.existsByTrainingIdAndParticipantId(training.getId(), participant.getId())
+                && hasFreeSpots(training);
     }
 
-    
     public Registration joinTraining(Long trainingId, Long participantId) {
         Training training = trainingRepository.findById(trainingId)
                 .orElseThrow(() -> new IllegalArgumentException("Тренировка не найдена"));
@@ -46,7 +46,6 @@ public class TrainingService {
         return registrationRepository.save(registration);
     }
 
-    
     public Registration markAttendance(Long trainingId, Long participantId) {
         Registration registration = registrationRepository
                 .findByTrainingIdAndParticipantId(trainingId, participantId)
@@ -54,5 +53,9 @@ public class TrainingService {
 
         registration.setAttended(true);
         return registrationRepository.save(registration);
+    }
+
+    public boolean hasFreeSpots(Training training) {
+        return registrationRepository.countByTrainingId(training.getId()) < training.getMaxParticipants();
     }
 }
