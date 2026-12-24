@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Arial, sans-serif">
+  <rect x="10" y="10" width="780" height="440" rx="8" fill="#F3F6FA" stroke="#183B66" stroke-width="3"/>
+
+  <rect x="35" y="35" width="355" height="185" rx="6" fill="#D6E7F6" stroke="#3985C8"/>
+  <text x="55" y="75" font-size="22" font-weight="bold" fill="#183B66">Зона кардио</text>
+  <text x="55" y="105" font-size="16" fill="#263445">Беговые дорожки, велотренажёры</text>
+
+  <rect x="410" y="35" width="355" height="185" rx="6" fill="#DDE3EC" stroke="#748195"/>
+  <text x="430" y="75" font-size="22" font-weight="bold" fill="#183B66">Силовая зона</text>
+  <text x="430" y="105" font-size="16" fill="#263445">Штанги, гантели, тренажёры</text>
+
+  <rect x="35" y="240" width="730" height="165" rx="6" fill="#DDF0E4" stroke="#5B9E77"/>
+  <text x="55" y="280" font-size="22" font-weight="bold" fill="#183B66">Зона йоги</text>
+  <text x="55" y="310" font-size="16" fill="#263445">Коврики, зеркала, место для растяжки</text>
+
+  <text x="400" y="435" font-size="16" text-anchor="middle" fill="#748195">Вход</text>
+</svg>
