@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${training.name})}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('trainings')}"></aside>
+<main class="content">
+    <a class="link" th:href="@{/trainings}">← Барлық жаттығу</a>
+    <h1 class="page-title" th:text="${training.name}">Атауы</h1>
+    <p class="subtitle" th:text="${training.description}">Сипаттамасы</p>
+
+    <p class="notice success" th:if="${message}" th:text="${message}">Дайын</p>
+    <p class="notice error" th:if="${error}" th:text="${error}">Қате</p>
+
+    <div class="details">
+        <div class="card">
+            <h2>Жаттығу туралы</h2>
+            <dl>
+                <dt>Түрі</dt>
+                <dd th:text="${training.trainingType.title}">Йога</dd>
+                <dt>Күні</dt>
+                <dd th:text="${#temporals.format(training.date, 'dd.MM.yyyy')}">01.01.2027</dd>
+                <dt>Басталуы</dt>
+                <dd th:text="${training.startTime}">10:00</dd>
+                <dt>Ұзақтығы</dt>
+                <dd><span th:text="${training.durationMin}">60</span> мин</dd>
+                <dt>Деңгейі</dt>
+                <dd th:text="${training.difficultyLevel}">Орташа</dd>
+                <dt>Жаттықтырушы</dt>
+                <dd th:text="${training.trainerName}">Жаттықтырушы</dd>
+                <dt>Бос орын</dt>
+                <dd><span th:text="${freeSpots}">5</span> / <span th:text="${training.maxParticipants}">10</span></dd>
+            </dl>
+        </div>
+
+        <form class="card join-form" method="post" th:action="@{/trainings/{id}/join(id=${training.id})}">
+            <h2>Жазылу</h2>
+            <label>
+                Қатысушы
+                <select name="participantId" required>
+                    <option value="">Қатысушыны таңдаңыз</option>
+                    <option th:each="participant : ${participants}" th:value="${participant.id}"
+                            th:text="${participant.firstName + ' ' + participant.lastName}">Аты</option>
+                </select>
+            </label>
+            <button class="button" type="submit">Жазу</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

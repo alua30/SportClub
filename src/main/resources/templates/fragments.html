@@ -25,6 +25,10 @@
             <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>
             Кесте
         </a>
+        <a th:href="@{/trainings}" th:classappend="${active == 'trainings'} ? 'active'">
+            <svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>
+            Жаттығулар
+        </a>
         <a th:href="@{/layout}" th:classappend="${active == 'layout'} ? 'active'">
             <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v8M4 12h16"/></svg>
             Клуб сызбасы

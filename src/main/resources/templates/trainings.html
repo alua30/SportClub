@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Жаттығулар')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('trainings')}"></aside>
+<main class="content">
+    <h1>Жаттығулар</h1>
+    <p class="subtitle">Өзіңізге сай сабақты табу үшін түрі мен деңгейін таңдаңыз.</p>
+
+    <form class="filters" method="get" th:action="@{/trainings}">
+        <label>
+            Түрі
+            <select name="type">
+                <option value="">Барлық түрі</option>
+                <option th:each="type : ${types}" th:value="${type.name()}" th:text="${type.title}"
+                        th:selected="${type == selectedType}">Түрі</option>
+            </select>
+        </label>
+        <label>
+            Деңгейі
+            <select name="difficulty">
+                <option value="">Барлық деңгей</option>
+                <option th:each="level : ${difficulties}" th:value="${level}" th:text="${level}"
+                        th:selected="${level == selectedDifficulty}">Орташа</option>
+            </select>
+        </label>
+        <button class="button" type="submit">Көрсету</button>
+        <a class="link" th:href="@{/trainings}">Тазалау</a>
+    </form>
+
+    <p class="card" th:if="${#lists.isEmpty(trainings)}">Мұндай жаттығу жоқ. Сүзгіні өзгертіңіз.</p>
+
+    <section class="cards">
+        <article class="card" th:each="training : ${trainings}">
+            <span class="badge" th:classappend="${training.trainingType.name().toLowerCase()}"
+                  th:text="${training.trainingType.title}">Түрі</span>
+            <h3 th:text="${training.name}">Атауы</h3>
+            <p class="muted">
+                <span th:text="${#temporals.format(training.date, 'dd.MM.yyyy')}">01.01.2027</span>,
+                <span th:text="${training.startTime}">10:00</span>
+            </p>
+            <p>
+                <span th:text="${training.durationMin}">60</span> мин,
+                деңгейі: <span th:text="${training.difficultyLevel}">Орташа</span>
+            </p>
+            <p>Бос орын: <b th:text="${freeSpots.get(training.id)}">0</b></p>
+            <a class="button" th:href="@{/trainings/{id}(id=${training.id})}">Толығырақ</a>
+        </article>
+    </section>
+</main>
+</body>
+</html>
