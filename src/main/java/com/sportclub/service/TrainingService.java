@@ -45,4 +45,14 @@ public class TrainingService {
         registration.setParticipant(participant);
         return registrationRepository.save(registration);
     }
+
+    
+    public Registration markAttendance(Long trainingId, Long participantId) {
+        Registration registration = registrationRepository
+                .findByTrainingIdAndParticipantId(trainingId, participantId)
+                .orElseThrow(() -> new IllegalArgumentException("Участник не записан на эту тренировку"));
+
+        registration.setAttended(true);
+        return registrationRepository.save(registration);
+    }
 }
