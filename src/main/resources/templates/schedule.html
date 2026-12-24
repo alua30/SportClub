@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Кесте')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('schedule')}"></aside>
+<main class="content">
+    <h1>Кесте</h1>
+    <p class="subtitle">Барлық жаттығу күні мен уақыты бойынша.</p>
+
+    <div class="card table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Жаттығу</th>
+                <th>Күні</th>
+                <th>Уақыты</th>
+                <th>Минут</th>
+                <th>Жаттықтырушы</th>
+                <th>Түрі</th>
+                <th>Деңгейі</th>
+                <th>Орын</th>
+                <th>Бос орын</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="training : ${trainings}">
+                <td th:text="${training.name}">Атауы</td>
+                <td th:text="${#temporals.format(training.date, 'dd.MM.yyyy')}">01.01.2027</td>
+                <td th:text="${training.startTime}">10:00</td>
+                <td th:text="${training.durationMin}">60</td>
+                <td th:text="${training.trainerName}">Жаттықтырушы</td>
+                <td>
+                    <span class="badge" th:classappend="${training.trainingType.name().toLowerCase()}"
+                          th:text="${training.trainingType.title}">Түрі</span>
+                </td>
+                <td th:text="${training.difficultyLevel}">Орташа</td>
+                <td th:text="${training.maxParticipants}">10</td>
+                <td th:text="${freeSpots.get(training.id)}">5</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@ package com.sportclub.model;
 
 public enum TrainingType {
     CARDIO("Кардио"),
-    STRENGTH("Силовая"),
+    STRENGTH("Күш"),
     YOGA("Йога");
 
     private final String title;

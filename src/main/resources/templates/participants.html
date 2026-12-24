@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Қатысушылар')}"></head>
+<body>
+<aside th:replace="~{fragments :: menu('participants')}"></aside>
+<main class="content">
+    <h1>Қатысушылар</h1>
+    <p class="subtitle">Қатысушылардың мүшелігі және жаттығуға қатысуы.</p>
+
+    <p class="notice success" th:if="${message}" th:text="${message}">Дайын</p>
+    <p class="notice error" th:if="${error}" th:text="${error}">Қате</p>
+
+    <div class="section-title">
+        <h2>Жаттығуға жазылғандар</h2>
+    </div>
+    <div class="card table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Аты</th>
+                <th>Тегі</th>
+                <th>Жаттығу</th>
+                <th>Қатысуы</th>
+                <th>Әрекет</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="registration : ${registrations}">
+                <td th:text="${registration.participant.firstName}">Аты</td>
+                <td th:text="${registration.participant.lastName}">Тегі</td>
+                <td th:text="${registration.training.name}">Жаттығу</td>
+                <td th:text="${registration.attended} ? 'Қатысты' : 'Белгіленбеген'">Белгіленбеген</td>
+                <td>
+                    <form method="post" th:action="@{/participants/attendance}" th:unless="${registration.attended}">
+                        <input type="hidden" name="trainingId" th:value="${registration.training.id}">
+                        <input type="hidden" name="participantId" th:value="${registration.participant.id}">
+                        <button class="button small" type="submit">Белгілеу</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title second">
+        <h2>Барлық қатысушы</h2>
+    </div>
+    <div class="card table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Аты</th>
+                <th>Тегі</th>
+                <th>Мүшелігі</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="participant : ${participants}">
+                <td th:text="${participant.firstName}">Аты</td>
+                <td th:text="${participant.lastName}">Тегі</td>
+                <td>
+                    <span class="badge" th:classappend="${participant.membershipActive} ? 'active' : 'inactive'"
+                          th:text="${participant.membershipActive} ? 'Белсенді' : 'Белсенді емес'">Белсенді</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

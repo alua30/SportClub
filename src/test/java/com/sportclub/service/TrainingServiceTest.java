@@ -47,20 +47,20 @@ class TrainingServiceTest {
 
     @Test
     void createsTraining() {
-        Training training = createTraining("Утренняя йога", TrainingType.YOGA, "Начальный", 10);
+        Training training = createTraining("Таңғы йога", TrainingType.YOGA, "Бастапқы", 10);
 
         Training saved = trainingRepository.findById(training.getId()).orElseThrow();
 
         assertNotNull(saved.getId());
-        assertEquals("Утренняя йога", saved.getName());
+        assertEquals("Таңғы йога", saved.getName());
         assertEquals(60, saved.getDurationMin());
-        assertEquals("Начальный", saved.getDifficultyLevel());
+        assertEquals("Бастапқы", saved.getDifficultyLevel());
         assertEquals(TrainingType.YOGA, saved.getTrainingType());
     }
 
     @Test
     void changesDuration() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
 
         training.setDurationMin(45);
         trainingRepository.save(training);
@@ -70,8 +70,8 @@ class TrainingServiceTest {
 
     @Test
     void joinsWhenSpotsAreFree() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 2);
-        Participant participant = createParticipant("Анна", true);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 2);
+        Participant participant = createParticipant("Айдана", true);
 
         trainingService.joinTraining(training.getId(), participant.getId());
 
@@ -80,46 +80,46 @@ class TrainingServiceTest {
 
     @Test
     void rejectsWhenTrainingIsFull() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 1);
-        Participant first = createParticipant("Анна", true);
-        Participant second = createParticipant("Иван", true);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 1);
+        Participant first = createParticipant("Айдана", true);
+        Participant second = createParticipant("Тимур", true);
         trainingService.joinTraining(training.getId(), first.getId());
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
                 () -> trainingService.joinTraining(training.getId(), second.getId()));
 
-        assertEquals("Свободных мест нет", error.getMessage());
+        assertEquals("Бос орын жоқ", error.getMessage());
         assertEquals(1, registrationRepository.countByTrainingId(training.getId()));
     }
 
     @Test
     void rejectsInactiveMembership() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
-        Participant participant = createParticipant("Олег", false);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        Participant participant = createParticipant("Ерлан", false);
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
                 () -> trainingService.joinTraining(training.getId(), participant.getId()));
 
-        assertEquals("Членство участника неактивно", error.getMessage());
+        assertEquals("Қатысушының мүшелігі белсенді емес", error.getMessage());
         assertEquals(0, registrationRepository.countByTrainingId(training.getId()));
     }
 
     @Test
     void rejectsSecondRegistration() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
-        Participant participant = createParticipant("Анна", true);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        Participant participant = createParticipant("Айдана", true);
         trainingService.joinTraining(training.getId(), participant.getId());
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
                 () -> trainingService.joinTraining(training.getId(), participant.getId()));
 
-        assertEquals("Участник уже записан на эту тренировку", error.getMessage());
+        assertEquals("Қатысушы бұл жаттығуға жазылып қойған", error.getMessage());
         assertEquals(1, registrationRepository.countByTrainingId(training.getId()));
     }
 
     @Test
     void rejectsUnknownTraining() {
-        Participant participant = createParticipant("Анна", true);
+        Participant participant = createParticipant("Айдана", true);
 
         assertThrows(IllegalArgumentException.class,
                 () -> trainingService.joinTraining(-1L, participant.getId()));
@@ -127,8 +127,8 @@ class TrainingServiceTest {
 
     @Test
     void marksAttendance() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
-        Participant participant = createParticipant("Анна", true);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        Participant participant = createParticipant("Айдана", true);
         Registration registration = trainingService.joinTraining(training.getId(), participant.getId());
         assertFalse(registration.isAttended());
 
@@ -139,8 +139,8 @@ class TrainingServiceTest {
 
     @Test
     void doesNotMarkUnregisteredParticipant() {
-        Training training = createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
-        Participant participant = createParticipant("Анна", true);
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        Participant participant = createParticipant("Айдана", true);
 
         assertThrows(IllegalArgumentException.class,
                 () -> trainingService.markAttendance(training.getId(), participant.getId()));
@@ -148,7 +148,7 @@ class TrainingServiceTest {
 
     @Test
     void filtersCardio() {
-        checkTypeFilter(TrainingType.CARDIO, "Бег");
+        checkTypeFilter(TrainingType.CARDIO, "Жүгіру");
     }
 
     @Test
@@ -158,14 +158,14 @@ class TrainingServiceTest {
 
     @Test
     void filtersYoga() {
-        checkTypeFilter(TrainingType.YOGA, "Растяжка");
+        checkTypeFilter(TrainingType.YOGA, "Созылу");
     }
 
     @Test
     void filtersByDifficulty() {
         createTrainingsOfAllTypes();
 
-        List<Training> result = trainingService.findTrainings(null, "Сложный");
+        List<Training> result = trainingService.findTrainings(null, "Күрделі");
 
         assertEquals(1, result.size());
         assertEquals("Штанга", result.get(0).getName());
@@ -188,9 +188,9 @@ class TrainingServiceTest {
     }
 
     private void createTrainingsOfAllTypes() {
-        createTraining("Бег", TrainingType.CARDIO, "Средний", 10);
-        createTraining("Штанга", TrainingType.STRENGTH, "Сложный", 10);
-        createTraining("Растяжка", TrainingType.YOGA, "Начальный", 10);
+        createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        createTraining("Штанга", TrainingType.STRENGTH, "Күрделі", 10);
+        createTraining("Созылу", TrainingType.YOGA, "Бастапқы", 10);
     }
 
     private Training createTraining(String name, TrainingType type, String difficulty, int places) {
@@ -201,7 +201,7 @@ class TrainingServiceTest {
         training.setDurationMin(60);
         training.setDate(LocalDate.of(2027, 1, 15));
         training.setStartTime(LocalTime.of(10, 0));
-        training.setTrainerName("Тренер");
+        training.setTrainerName("Жаттықтырушы");
         training.setMaxParticipants(places);
         return trainingRepository.save(training);
     }
@@ -209,7 +209,7 @@ class TrainingServiceTest {
     private Participant createParticipant(String firstName, boolean active) {
         Participant participant = new Participant();
         participant.setFirstName(firstName);
-        participant.setLastName("Тестовый");
+        participant.setLastName("Тестов");
         participant.setMembershipActive(active);
         return participantRepository.save(participant);
     }
