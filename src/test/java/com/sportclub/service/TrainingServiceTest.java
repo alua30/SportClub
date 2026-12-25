@@ -146,6 +146,20 @@ class TrainingServiceTest {
                 () -> trainingService.markAttendance(training.getId(), participant.getId()));
     }
 
+
+    @Test
+    void doesNotMarkAttendanceTwice() {
+        Training training = createTraining("Жүгіру", TrainingType.CARDIO, "Орташа", 10);
+        Participant participant = createParticipant("Айдана", true);
+        trainingService.joinTraining(training.getId(), participant.getId());
+        trainingService.markAttendance(training.getId(), participant.getId());
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> trainingService.markAttendance(training.getId(), participant.getId()));
+
+        assertEquals("Қатысушының қатысуы бұрын белгіленген", error.getMessage());
+    }
+
     @Test
     void filtersCardio() {
         checkTypeFilter(TrainingType.CARDIO, "Жүгіру");

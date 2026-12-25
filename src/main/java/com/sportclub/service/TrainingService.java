@@ -65,6 +65,10 @@ public class TrainingService {
                 .findByTrainingIdAndParticipantId(trainingId, participantId)
                 .orElseThrow(() -> new IllegalArgumentException("Қатысушы бұл жаттығуға жазылмаған"));
 
+                if (registration.isAttended()) {
+            throw new IllegalArgumentException("Қатысушының қатысуы бұрын белгіленген");
+        }
+        
         registration.setAttended(true);
         return registrationRepository.save(registration);
     }
