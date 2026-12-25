@@ -44,6 +44,8 @@ public class DataInitializer implements CommandLineRunner {
                 TrainingType.STRENGTH, "Күрделі", 3, 20, 75, "Руслан Ким", 6);
         addTraining("Тепе-теңдік йогасы", "Тепе-теңдік пен координацияға арналған жаттығулар.",
                 TrainingType.YOGA, "Күрделі", 4, 11, 60, "Айгерим Сапарова", 8);
+        addTraining("Кешкі созылу", "Жұмыс күнінен кейінгі жеңіл созылу жаттығулары.",
+                TrainingType.YOGA, "Бастапқы", 5, 19, 45, "Айгерим Сапарова", 10);
 
         Participant anna = addParticipant("Айдана", "Серікова", true);
         Participant timur = addParticipant("Тимур", "Оспанов", true);
