@@ -42,7 +42,7 @@ public class Training {
     }
 
     public void setDurationMin(int durationMin) {
-            this.durationMin = durationMin * 10;
+        this.durationMin = durationMin;
     }
 
     public String getName() {
